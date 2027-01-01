@@ -149,3 +149,7 @@ I reviewed and edited. I made the final calls: the two-layer policy enforcement,
 the rulebook and its assumptions, the questions sent to Fini, the test scenarios,
 which failure to write up, and the judge spot-check verdicts, which I checked
 against the transcripts and event log. I can walk through any part of the code.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). The license covers my own work. The messages from Fini quoted in [QUESTIONS.md](QUESTIONS.md) belong to their author.
