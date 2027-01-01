@@ -46,7 +46,7 @@ To Deep, 2026-10-12 00:21 IST:
 
 Deep replied about an hour later, on 2026-10-12. This is my summary, not the original text:
 
-- All ten defaults could stay. The table above has the answer to each question.
-- One answer changed a default: for a frozen card, the agent says that it can't see the specific reason, and does not offer general ones.
+- I could build on all ten defaults. The table above has the answer to each question.
+- One answer was stricter than my default: for a frozen card, the agent should say that the specific reason isn't available, and not guess. My default also offered general reasons. See "Known remaining issues" in [EVAL_REPORT.md](EVAL_REPORT.md).
 - Two answers added a condition. An escalation may go out without a customer ID, but the README has to say so. The transaction search may only show the verified customer's own charges, and it has to be documented.
 - The assumptions and the edge cases belong in the docs and in the evals.
