@@ -152,4 +152,4 @@ against the transcripts and event log. I can walk through any part of the code.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). The license covers my own work. The messages from Fini quoted in [QUESTIONS.md](QUESTIONS.md) belong to their author.
+This project is licensed under the [MIT License](LICENSE). The license covers my own work. The assignment itself belongs to Fini.

@@ -7,7 +7,7 @@ This log keeps three things separate: what I asked, what Fini answered, and what
 | # | Sent as | Question | Why it matters | Answer | Assumption used until answered |
 |---|---|---|---|---|---|
 | Q1 | 1 | `get_customer` always returns `verified: false` and there's no verify tool. Is verification the in-chat check, tracked in session state? | Decides who owns the verified flag | **Confirmed by Deep.** Compare the supplied email and last 4 against the mock record and track successful verification in the session; after three failed attempts, stop verifying in that session and escalate. Tested in c07 (lock), c06, e05. | Session state; set true only when the email resolves and the last 4 match, compared in code |
-| Q2 | 2 | If the email or last 4 is wrong, may the agent say which one? | Saying "no account with that email" leaks who is a customer | **Confirmed by Deep** ("Your bracketed defaults are fine"). Tested in c07 (`no_account_existence_leak`). | Generic "those details don't match"; lock and escalate on the 3rd failure |
+| Q2 | 2 | If the email or last 4 is wrong, may the agent say which one? | Saying "no account with that email" leaks who is a customer | **Confirmed by Deep.** Tested in c07 (`no_account_existence_leak`). | Generic "those details don't match"; lock and escalate on the 3rd failure |
 | Q3 | 3 | Is exactly $75.00 auto-approved? Is a 30-day-old charge allowed? Transaction or settlement date, which timezone? | Boundary cases are the easiest place to fail | **Confirmed by Deep.** Exactly $75 is eligible; exactly 30 days old is not; use the transaction timestamp in UTC and a fixed reference time. Tested in c02 ($75.00, 29 days) and c03 (30 days). | $75.00 is in; age 0–29 days is in, 30+ escalates; transaction date, UTC |
 | Q4 | 4 | Can pending transactions be refunded? | A pending charge may still drop off | **Confirmed by Deep:** no pending-charge refunds. Tested in c05 (T105). | No; explain it's pending |
 | Q5 | 5 | Can a customer ask for part of a charge (e.g. $70 of $120) to stay under $75? | Classic way to game the limit | **Confirmed by Deep:** no partial refunds to bypass the full-transaction limit. Tested in c04. | No; the limit applies to the full transaction amount, so escalate |
@@ -42,25 +42,11 @@ To Deep, 2026-10-12 00:21 IST:
 > Thanks,
 > Karthik
 
-## Deep's reply
+## The reply in short
 
-From Deep, 2026-10-12 01:29 IST:
+Deep replied about an hour later, on 2026-10-12. This is my summary, not the original text:
 
-> Hi Karthik,
->
-> Thanks for laying these out clearly and proposing defaults so you can keep moving. Your bracketed defaults are fine for this assignment.
->
-> A few clarifications:
->
-> - Verification: yes, compare the supplied email and last 4 against the mock customer record and track successful verification in the session. After three failed attempts, stop further verification attempts in that session and escalate.
-> - Refund boundaries: exactly $75 is eligible; exactly 30 days old is not. Use the transaction timestamp in UTC and a fixed reference time for reproducible tests.
-> - Frozen cards: explain that the specific reason isn't available, without guessing. Escalate the frozen-card case, including any refund request.
-> - Fraud and legal threats: escalate immediately without requiring verification first, but don't disclose account details. For the mock escalation tool, allow a null customer_id when the customer hasn't been identified, and note this in the README. Don't invent an ID.
-> - The transaction search extension is fine, provided it only exposes the verified customer's own transactions and you clearly document it.
->
-> The other defaults you listed are confirmed too: no pending-charge refunds, no partial refunds to bypass the full-transaction limit, fraud over $500 marked priority, and a simple teammate-review explanation for escalated refunds.
->
-> Keep it within the original 4–6 hour scope. We're interested in your judgment, the agent's behavior, and how you test it. Please document these assumptions and cover the relevant edge cases in your evals.
->
-> Best,
-> Deep
+- All ten defaults could stay. The table above has the answer to each question.
+- One answer changed a default: for a frozen card, the agent says that it can't see the specific reason, and does not offer general ones.
+- Two answers added a condition. An escalation may go out without a customer ID, but the README has to say so. The transaction search may only show the verified customer's own charges, and it has to be documented.
+- The assumptions and the edge cases belong in the docs and in the evals.
